@@ -4,215 +4,1360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
-<title>Mel's Loyalty Club | Mel's Cut 'n' Braids</title>
+<meta name="theme-color" content="#101010">
+
+<title>Mel's Cut 'n' Braids | Where Style Meets Perfection</title>
+
+<meta name="description" content="Mel's Cut 'n' Braids. Professional hair artistry, beauty and transformation.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --black: #101010;
+  --white: #F4F0EA;
+  --red: #8D252D;
+  --gold: #B08D57;
+  --gold-light: #D0B17B;
+  --muted: #BDB2A6;
+  --glass: rgba(25,20,21,.76);
+}
+
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #111111;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
 }
 
-header {
-  text-align: center;
-  padding: 25px 15px;
-  border-bottom: 1px solid #333;
-}
-
-.logo {
-  color: #d4af37;
-  font-size: 27px;
-  font-weight: bold;
-}
-
-header p {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #ddd;
-}
-
-.hero {
-  text-align: center;
-  padding: 55px 20px 35px;
-}
-
-.hero h1 {
-  font-size: 34px;
-  line-height: 1.25;
-}
-
-.hero h1 span {
-  color: #d4af37;
-}
-
-.hero p {
-  color: #bbb;
-  margin-top: 15px;
-}
-
-.offer {
-  margin: 20px;
-  padding: 30px 15px;
-  text-align: center;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-  background: #1b1b1b;
-}
-
-.offer h2 {
-  color: #d4af37;
-  font-size: 32px;
-}
-
-.offer p {
-  margin-top: 8px;
-  color: #eee;
-}
-
-.container {
-  max-width: 480px;
-  margin: 35px auto;
-  padding: 20px;
-}
-
-.container h2 {
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  color: #aaa;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-label {
-  display: block;
-  margin: 15px 0 7px;
-  font-size: 14px;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #444;
-  border-radius: 7px;
-  background: #202020;
-  color: white;
-  font-size: 16px;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 button {
+  font: inherit;
+}
+
+/* HEADER */
+
+header {
+  position: absolute;
+  z-index: 100;
+  top: 0;
   width: 100%;
-  padding: 15px;
-  margin-top: 20px;
-  background: #b71925;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.85),
+    transparent
+  );
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* LOGO PLACEHOLDER
+   Upload your logo as:
+   assets/brand-logo.png
+*/
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  font-size: 21px;
+  letter-spacing: 3px;
+}
+
+.brand-name small {
+  display: block;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  font-size: 13px;
+  color: #E5DDD3;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold-light);
+}
+
+.menu-btn {
+  display: none;
+  color: var(--gold-light);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+/* LIQUID GLASS BUTTONS */
+
+.liquid-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 14px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
   color: white;
-  border: none;
-  border-radius: 7px;
-  font-size: 16px;
-  font-weight: bold;
+  background: linear-gradient(
+    135deg,
+    rgba(141,37,45,.95),
+    rgba(65,18,24,.88)
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.22),
+    0 8px 28px rgba(0,0,0,.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.liquid-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(141,37,45,.3);
+}
+
+.liquid-btn:active {
+  transform: scale(.96);
+}
+
+.liquid-btn.secondary {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(208,177,123,.6);
+}
+
+/* WATER DROP RIPPLE */
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,.42),
+    rgba(208,177,123,.2) 40%,
+    transparent 72%
+  );
+  transform: scale(0);
+  animation: ripple .75s ease-out forwards;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 150px 8% 100px;
+  position: relative;
+  isolation: isolate;
+
+  /* BACKGROUND IMAGE PLACEHOLDER
+     Upload your background image as:
+     images/mystical-bg.jpg
+  */
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10,9,10,.95),
+      rgba(10,9,10,.70),
+      rgba(10,9,10,.35)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(16,16,16,.95),
+      transparent 45%
+    ),
+    url("images/mystical-bg.jpg") center/cover no-repeat,
+    #171113;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 75% 25%,
+      rgba(176,141,87,.2),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 20% 75%,
+      rgba(141,37,45,.18),
+      transparent 35%
+    );
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.eyebrow {
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 95px);
+  line-height: 1.08;
+  margin: 25px 0;
+}
+
+.hero h1 em {
+  color: var(--gold-light);
+  font-style: normal;
+}
+
+.hero p {
+  max-width: 550px;
+  color: #D4C9BE;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.hero-signature {
+  margin-top: 48px;
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* CELESTIAL DECORATION */
+
+.celestial {
+  position: absolute;
+  right: 9%;
+  top: 24%;
+  color: rgba(208,177,123,.65);
+  font-size: clamp(65px, 12vw, 150px);
+  text-shadow: 0 0 40px rgba(176,141,87,.3);
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 95px 7%;
+}
+
+.section-title {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.section-title h2 {
+  font-size: clamp(34px, 5vw, 55px);
+  margin: 15px 0;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 .gold {
-  color: #d4af37;
+  color: var(--gold-light);
 }
+
+
+/* MEL'S LIQUID REVEAL SERVICES */
+
+.services {
+  background: linear-gradient(180deg, #101010, #191314);
+  perspective: 1200px;
+}
+
+.service-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 245px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  perspective: 1000px;
+  isolation: isolate;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.service-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(.2,.75,.2,1);
+}
+
+.service-card.is-flipped .service-card-inner {
+  transform: rotateY(180deg);
+}
+
+.service-front,
+.service-back {
+  position: absolute;
+  inset: 0;
+  padding: 25px;
+  border: 1px solid rgba(176,141,87,.55);
+  border-radius: 22px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.service-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    radial-gradient(circle at 90% 10%,
+      rgba(176,141,87,.22), transparent 35%),
+    linear-gradient(145deg,
+      rgba(141,37,45,.35), #171314);
+}
+
+.service-front::before {
+  content: "✧";
+  position: absolute;
+  top: 17px;
+  right: 22px;
+  color: var(--gold-light);
+  font-size: 30px;
+}
+
+.service-front h3,
+.service-back h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.service-front p {
+  color: #D4C9BE;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.flip-hint {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.service-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-image:
+    linear-gradient(
+      0deg,
+      rgba(10,8,9,.95),
+      rgba(10,8,9,.08) 85%
+    ),
+    var(--service-image);
+  background-size: cover;
+  background-position: center;
+}
+
+.service-back h3 {
+  color: #fff;
+  text-shadow: 0 2px 12px #000;
+}
+
+.service-back .flip-hint {
+  color: var(--gold-light);
+}
+
+/* WATER DROP REVEAL */
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: 22px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255,255,255,.35),
+    rgba(176,141,87,.18) 25%,
+    transparent 65%
+  );
+}
+
+.service-card.water-reveal::after {
+  animation: waterReveal .9s ease-out;
+}
+
+@keyframes waterReveal {
+  0% {
+    opacity: .9;
+    transform: scale(.15);
+  }
+  70% {
+    opacity: .4;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.service-card:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 5px;
+}
+
+@media(max-width: 800px) {
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+  }
+
+  .service-card {
+    min-height: 205px;
+  }
+
+  .service-front,
+  .service-back {
+    padding: 17px;
+  }
+
+  .service-front h3,
+  .service-back h3 {
+    font-size: 19px;
+  }
+}
+
+@media(max-width: 380px) {
+  .service-grid {
+    gap: 9px;
+  }
+
+  .service-card {
+    min-height: 185px;
+  }
+
+  .service-front,
+  .service-back {
+    padding: 13px;
+  }
+
+  .service-front h3,
+  .service-back h3 {
+    font-size: 17px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card-inner {
+    transition: none;
+  }
+}
+
+
+/* BRAND STORY */
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  background: #121011;
+}
+
+.story-art {
+  min-height: 420px;
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(176,141,87,.25),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(141,37,45,.3),
+      #101010
+    ),
+    url("images/mystical-bg.jpg") center/cover;
+  display: grid;
+  place-items: center;
+}
+
+.story-art span {
+  font-size: 110px;
+  color: var(--gold-light);
+  text-shadow: 0 0 40px rgba(176,141,87,.4);
+}
+
+.story-content h2 {
+  font-size: clamp(35px, 5vw, 55px);
+  margin: 18px 0;
+}
+
+.story-content p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 17px;
+}
+
+/* REVIEWS */
+
+.reviews {
+  background: linear-gradient(
+    180deg,
+    #191314,
+    #101010
+  );
+}
+
+.review-box {
+  max-width: 750px;
+  margin: auto;
+  padding: 40px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 24px;
+  text-align: center;
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+}
+
+.review-stars {
+  color: var(--gold-light);
+  font-size: 24px;
+  letter-spacing: 5px;
+}
+
+.review-box h3 {
+  font-size: 28px;
+  margin: 15px 0;
+}
+
+.review-box p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(141,37,45,.22),
+      transparent 65%
+    ),
+    #101010;
+}
+
+.cta h2 {
+  font-size: clamp(35px, 5vw, 58px);
+  margin: 18px 0;
+}
+
+.cta p {
+  color: var(--muted);
+  max-width: 550px;
+  margin: 0 auto 30px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
 
 footer {
   text-align: center;
-  padding: 25px 15px;
-  border-top: 1px solid #333;
-  color: #aaa;
-  font-size: 12px;
+  padding: 45px 20px 110px;
+  background: #090909;
+  border-top: 1px solid rgba(176,141,87,.3);
 }
 
+footer h2 {
+  color: var(--gold-light);
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* MOBILE BOTTOM NAVIGATION */
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 10px 5px;
+  border: 1px solid rgba(208,177,123,.4);
+  border-radius: 22px;
+  background: rgba(20,17,18,.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: 0 10px 40px rgba(0,0,0,.5);
+}
+
+.mobile-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--white);
+}
+
+.mobile-nav span {
+  color: var(--gold-light);
+  font-size: 19px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 800px) {
+  header {
+    padding: 14px 18px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 14px;
+    right: 14px;
+    padding: 15px;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    background: rgba(16,16,16,.97);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 13px;
+  }
+
+  .hero {
+    min-height: 850px;
+    padding: 140px 24px 100px;
+    background-position: 62% center;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 12vw, 70px);
+  }
+
+  .celestial {
+    right: 8%;
+    top: 17%;
+    font-size: 75px;
+  }
+
+  section {
+    padding: 75px 22px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .service-card {
+    min-height: 185px;
+    padding: 18px;
+  }
+
+  .service-card h3 {
+    font-size: 19px;
+  }
+
+  .story {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .story-art {
+    min-height: 280px;
+  }
+
+  .mobile-nav {
+    display: grid;
+  }
+}
+
+@media(max-width: 420px) {
+  .hero-buttons {
+    max-width: 330px;
+  }
+
+  .hero-buttons .liquid-btn {
+    width: 100%;
+  }
+
+  .service-card {
+    min-height: 170px;
+  }
+
+  .service-card h3 {
+    font-size: 17px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">MEL'S</div>
-  <p>CUT 'N' BRAIDS</p>
+
+  <a href="index.html" class="brand">
+
+    <!-- YOUR BRAND LOGO PLACEHOLDER -->
+    <img
+      src="assets/brand-logo.png"
+      class="logo"
+      alt="Mel's Cut 'n' Braids logo"
+      onerror="this.style.display='none'"
+    >
+
+    <div class="brand-name">
+      MEL'S
+      <small>CUT 'N' BRAIDS</small>
+    </div>
+
+  </a>
+
+  <nav id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="#services">Services</a>
+    <a href="booking.html">Book Appointment</a>
+    <a href="login.html">My Account</a>
+    <a href="#reviews">Reviews</a>
+  </nav>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+    ☰
+  </button>
+
 </header>
 
-<section class="hero">
-  <h1>Welcome to<br>
-  <span>Mel's Loyalty Club</span></h1>
 
-  <p>Every haircut brings you closer to a reward.
-  Join our loyalty programme today.</p>
-</section>
+<main>
 
-<section class="offer">
-  <h2>2 + 1 FREE</h2>
-  <p>Get 2 paid haircuts and enjoy your 3rd haircut FREE!</p>
-  <p class="gold">Your style deserves a reward.</p>
-</section>
+  <!-- HOMEPAGE HERO -->
 
-<section class="container">
-  <h2>Join Our Loyalty Club</h2>
+  <section class="hero" id="home">
 
-  <p class="subtitle">
-    Register your details and start earning rewards.
-  </p>
+    <div class="celestial">☾</div>
 
-  <form id="registrationForm">
+    <div class="hero-content">
 
-    <label for="name">Full Name</label>
-    <input id="name" type="text"
-      placeholder="Enter your full name" required>
+      <div class="eyebrow">
+        African Heritage · Beauty · Transformation
+      </div>
 
-    <label for="phone">Phone Number</label>
-    <input id="phone" type="tel"
-      placeholder="Enter your phone number" required>
+      <h1>
+        Your Crown.<br>
+        Your Energy.<br>
+        <em>Your Identity.</em>
+      </h1>
 
-    <button type="submit">Register Now</button>
+      <p>
+        More than grooming. An experience of self-expression.
+        Discover professional hair artistry, thoughtful care
+        and a style that celebrates your individuality.
+      </p>
 
-  </form>
+      <div class="hero-buttons">
 
-  <div id="success" style="display:none; margin-top:20px">
-    <h3 class="gold">Registration Successful!</h3>
-    <p id="clientID"></p>
-    <p>Welcome to Mel's Loyalty Club.</p>
-  </div>
-</section>
+        <a href="booking.html" class="liquid-btn ripple-target">
+          Book an Appointment
+        </a>
+
+        <a href="#services" class="liquid-btn secondary ripple-target">
+          Explore Services
+        </a>
+
+      </div>
+
+      <div class="hero-signature">
+        ✧ Mel's Cut 'n' Braids — Where Style Meets Perfection!
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SERVICES -->
+
+  <section class="services" id="services">
+
+    <div class="section-title">
+
+      <div class="eyebrow">The Artistry</div>
+
+      <h2>
+        Care for Every <span class="gold">Crown.</span>
+      </h2>
+
+      <p>
+        Professional grooming and beauty services
+        designed around your personal style.
+      </p>
+
+    </div>
+
+    
+<div class="service-grid">
+
+  <button type="button" class="service-card ripple-target"
+    style="--service-image: url('images/services/barbing.jpg')"
+    aria-pressed="false">
+    <span class="service-card-inner">
+      <span class="service-front">
+        <span>
+          <h3>Barbing & Haircuts</h3>
+          <p>Clean finishes, detailed grooming and confident style.</p>
+          <span class="flip-hint">✧ Tap to explore</span>
+        </span>
+      </span>
+      <span class="service-back">
+        <h3>Barbing & Haircuts</h3>
+        <span class="flip-hint">↩ Tap to return</span>
+      </span>
+    </span>
+  </button>
+
+  <button type="button" class="service-card ripple-target"
+    style="--service-image: url('images/services/braiding.jpg')"
+    aria-pressed="false">
+    <span class="service-card-inner">
+      <span class="service-front">
+        <span>
+          <h3>Braiding</h3>
+          <p>Beautiful protective styles with a polished finish.</p>
+          <span class="flip-hint">✧ Tap to explore</span>
+        </span>
+      </span>
+      <span class="service-back">
+        <h3>Braiding</h3>
+        <span class="flip-hint">↩ Tap to return</span>
+      </span>
+    </span>
+  </button>
+
+  <button type="button" class="service-card ripple-target"
+    style="--service-image: url('images/services/dreadlocks.jpg')"
+    aria-pressed="false">
+    <span class="service-card-inner">
+      <span class="service-front">
+        <span>
+          <h3>Locks & Dreadlocks</h3>
+          <p>Loc maintenance, styling and transformation.</p>
+          <span class="flip-hint">✧ Tap to explore</span>
+        </span>
+      </span>
+      <span class="service-back">
+        <h3>Locks & Dreadlocks</h3>
+        <span class="flip-hint">↩ Tap to return</span>
+      </span>
+    </span>
+  </button>
+
+  <button type="button" class="service-card ripple-target"
+    style="--service-image: url('images/services/hair-treatment.jpg')"
+    aria-pressed="false">
+    <span class="service-card-inner">
+      <span class="service-front">
+        <span>
+          <h3>Hair Treatment</h3>
+          <p>Thoughtful care for healthier-looking hair.</p>
+          <span class="flip-hint">✧ Tap to explore</span>
+        </span>
+      </span>
+      <span class="service-back">
+        <h3>Hair Treatment</h3>
+        <span class="flip-hint">↩ Tap to return</span>
+      </span>
+    </span>
+  </button>
+
+  <button type="button" class="service-card ripple-target"
+    style="--service-image: url('images/services/piercing.jpg')"
+    aria-pressed="false">
+    <span class="service-card-inner">
+      <span class="service-front">
+        <span>
+          <h3>Piercing</h3>
+          <p>A personal finishing touch to your appearance.</p>
+          <span class="flip-hint">✧ Tap to explore</span>
+        </span>
+      </span>
+      <span class="service-back">
+        <h3>Piercing</h3>
+        <span class="flip-hint">↩ Tap to return</span>
+      </span>
+    </span>
+  </button>
+
+  <button type="button" class="service-card ripple-target"
+    style="--service-image: url('images/services/other-services.jpg')"
+    aria-pressed="false">
+    <span class="service-card-inner">
+      <span class="service-front">
+        <span>
+          <h3>Other Services</h3>
+          <p>Have another request? Tell us what you need.</p>
+          <span class="flip-hint">✧ Tap to explore</span>
+        </span>
+      </span>
+      <span class="service-back">
+        <h3>Other Services</h3>
+        <span class="flip-hint">↩ Tap to return</span>
+      </span>
+    </span>
+  </button>
+
+</div>
+
+
+  </section>
+
+
+  <!-- BRAND EXPERIENCE -->
+
+  <section class="story">
+
+    <div class="story-art" aria-label="Mystical decorative artwork">
+      <span>☾</span>
+    </div>
+
+    <div class="story-content">
+
+      <div class="eyebrow">
+        The Mel's Experience
+      </div>
+
+      <h2>
+        Where Beauty Meets <span class="gold">Mystery.</span>
+      </h2>
+
+      <p>
+        Inspired by African heritage, celestial beauty
+        and feminine expression, our brand celebrates
+        individuality, confidence and transformation.
+      </p>
+
+      <p>
+        Every crown deserves attention.
+        Every client deserves an experience that feels special.
+      </p>
+
+      <a href="booking.html" class="liquid-btn ripple-target">
+        Plan Your Visit
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- CUSTOMER REVIEWS -->
+
+  <section class="reviews" id="reviews">
+
+    <div class="section-title">
+
+      <div class="eyebrow">Client Experiences</div>
+
+      <h2>
+        Real Experiences.
+        <span class="gold">Real Confidence.</span>
+      </h2>
+
+      <p>
+        Discover what clients are saying about their experience.
+      </p>
+
+    </div>
+
+    <div class="review-box">
+
+      <div class="review-stars">★★★★★</div>
+
+      <h3>Your Experience Matters.</h3>
+
+      <p>
+        Have you visited us? Share your experience
+        and help others discover Mel's Cut 'n' Braids.
+      </p>
+
+      <a href="review.html" class="liquid-btn secondary ripple-target">
+        Write a Review
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- BOOKING CALL TO ACTION -->
+
+  <section class="cta">
+
+    <div class="eyebrow">Your Next Transformation</div>
+
+    <h2>
+      Ready for Your <span class="gold">Crown Moment?</span>
+    </h2>
+
+    <p>
+      Choose your service and preferred date.
+      Request your appointment and let us take care of the rest.
+    </p>
+
+    <a href="booking.html" class="liquid-btn ripple-target">
+      Request a Booking
+    </a>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
 
 <footer>
-  <p>Mel's Cut 'n' Braids</p>
+
+  <h2>MEL'S CUT 'N' BRAIDS</h2>
+
   <p>Where Style Meets Perfection!</p>
-  <p>© 2026 Mel's Loyalty Club</p>
+
+  <p>
+    © <span id="year"></span>
+    Mel's Cut 'n' Braids. All rights reserved.
+  </p>
+
 </footer>
 
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+
+<div class="mobile-nav">
+
+  <a href="index.html" class="ripple-target">
+    <span>⌂</span>
+    Home
+  </a>
+
+  <a href="booking.html" class="ripple-target">
+    <span>✧</span>
+    Book
+  </a>
+
+  <a href="login.html" class="ripple-target">
+    <span>◉</span>
+    Account
+  </a>
+
+  <a href="#reviews" class="ripple-target">
+    <span>☆</span>
+    Reviews
+  </a>
+
+</div>
+
+
 <script>
-document.getElementById("registrationForm")
-.addEventListener("submit", function(event) {
-  event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
+/* MOBILE MENU */
 
-  if (!name || !phone) return;
+const menuBtn = document.getElementById("menuBtn");
+const mainNav = document.getElementById("mainNav");
 
-  const clientID = "MEL" +
-    Date.now().toString().slice(-6);
+menuBtn.addEventListener("click", () => {
 
-  document.getElementById("clientID").textContent =
-    "Your temporary ID: " + clientID;
+  const opened = mainNav.classList.toggle("open");
 
-  document.getElementById("success").style.display = "block";
+  menuBtn.textContent = opened ? "✕" : "☰";
 
-  this.reset();
+  menuBtn.setAttribute(
+    "aria-expanded",
+    String(opened)
+  );
+
 });
+
+mainNav.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    mainNav.classList.remove("open");
+    menuBtn.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
+
+  });
+
+});
+
+
+/* WATER DROP RIPPLE EFFECT */
+
+document.querySelectorAll(".ripple-target").forEach(element => {
+
+  element.addEventListener("pointerdown", event => {
+
+    const rect = element.getBoundingClientRect();
+
+    const ripple = document.createElement("span");
+
+    ripple.className = "ripple";
+
+    const size = Math.max(rect.width, rect.height) * 0.7;
+
+    ripple.style.width = size + "px";
+    ripple.style.height = size + "px";
+
+    ripple.style.left =
+      (event.clientX - rect.left - size / 2) + "px";
+
+    ripple.style.top =
+      (event.clientY - rect.top - size / 2) + "px";
+
+    element.appendChild(ripple);
+
+    ripple.addEventListener("animationend", () => {
+      ripple.remove();
+    }, { once: true });
+
+  });
+
+});
+
+
+/* MEL'S LIQUID REVEAL EFFECT */
+
+const serviceCards = document.querySelectorAll(".service-card");
+
+const serviceObserver = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      serviceCards.forEach((card, index) => {
+
+        setTimeout(() => {
+
+          card.classList.add("is-visible");
+          card.classList.add("is-flipped");
+          card.classList.add("water-reveal");
+
+          card.setAttribute("aria-pressed", "true");
+
+          setTimeout(() => {
+            card.classList.remove("water-reveal");
+          }, 1000);
+
+        }, index * 180);
+
+      });
+
+      serviceObserver.disconnect();
+
+    }
+
+  });
+
+}, {
+  threshold: 0.2
+});
+
+const servicesSection = document.querySelector(".services");
+
+if (servicesSection) {
+  serviceObserver.observe(servicesSection);
+}
+
+
+/* MANUAL FLIP CONTROL */
+
+serviceCards.forEach(card => {
+
+  card.addEventListener("click", () => {
+
+    const flipped = card.classList.toggle("is-flipped");
+
+    card.setAttribute("aria-pressed", String(flipped));
+
+    card.classList.remove("water-reveal");
+
+    void card.offsetWidth;
+
+    card.classList.add("water-reveal");
+
+    setTimeout(() => {
+      card.classList.remove("water-reveal");
+    }, 1000);
+
+  });
+
+});
+
+  
+/* AUTOMATIC COPYRIGHT YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
 </script>
 
 </body>
 </html>
-
