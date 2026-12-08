@@ -190,6 +190,10 @@ footer {
   }
 }
 </style>
+ <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css"
+> 
 </head>
 
 <body>
@@ -223,7 +227,13 @@ footer {
 
       <div class="form-group">
         <label for="phone">Phone Number *</label>
-        <input type="tel" id="phone" required placeholder="Enter your phone number">
+        <input
+  type="tel"
+  id="phone"
+  required
+  placeholder="Enter phone number"
+  autocomplete="tel"
+>
       </div>
 
       <div class="form-group">
@@ -305,7 +315,7 @@ dateInput.addEventListener("change", () => {
   }
 });
 
-document.getElementById("bookingForm").addEventListener("submit", event => {
+document.getElementById("bookingForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const selectedDate = new Date(dateInput.value + "T12:00:00");
@@ -315,9 +325,39 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
     return;
   }
 
-  alert("Your booking form is ready. Online booking submission will be connected to our database in the next stage.");
+  // Wait for the phone-number utilities to load
+  await phoneSelector.promise;
+
+  // Validate the number using the selected country
+  if (!phoneSelector.isValidNumber()) {
+    alert("Please enter a valid phone number for the selected country.");
+    return;
+  }
+
+  // Get the complete international number
+  const fullPhoneNumber = phoneSelector.getNumber();
+
+  alert(
+    "Your booking form is ready. Online booking submission will be connected to our database in the next stage."
+  );
+
+  console.log("Customer phone:", fullPhoneNumber);
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+ <script>
+  const phoneInput = document.querySelector("#phone");
 
+  const phoneSelector = window.intlTelInput(phoneInput, {
+  initialCountry: "ng",
+  separateDialCode: true,
+  nationalMode: true,
+  countrySearch: true,
+  autoPlaceholder: "aggressive",
+  preferredCountries: ["ng", "gh", "gb", "us", "ca"],
+  loadUtils: () =>
+    import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js")
+});
+</script> 
 </body>
 </html>
