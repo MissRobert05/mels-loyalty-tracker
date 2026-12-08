@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mel's Cut 'n' Braids | Admin Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #100d0e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 35px auto;
+    }
+
+    h1, h2 {
+      color: #c9a45c;
+    }
+
+    .panel {
+      background: #1c1719;
+      border: 1px solid #49352d;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    input {
+      background: #100d0e;
+      color: white;
+      border: 1px solid #59443a;
+    }
+
+    button {
+      background: #a77b35;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .logout {
+      background: #633333;
+    }
+
+    .booking {
+      border: 1px solid #49352d;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .booking p {
+      line-height: 1.6;
+      margin: 6px 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .actions button {
+      flex: 1;
+    }
+
+    .cancel {
+      background: #633333;
+    }
+
+    .status {
+      color: #d6b66e;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #message {
+      color: #e5c77e;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 12px;
+      }
+
+      .actions {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <h1>Mel's Cut 'n' Braids</h1>
+    <p>Private Booking Management Dashboard</p>
+
+    <section class="panel" id="loginPanel">
+      <h2>Admin Login</h2>
+
+      <form id="loginForm">
+        <input
+          type="email"
+          id="email"
+          placeholder="Admin email"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          required
+        >
+
+        <button type="submit">Sign In</button>
+      </form>
+
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="hidden" id="dashboard">
+      <div class="panel">
+        <h2>Bookings</h2>
+        <button type="button" id="refreshBtn">Refresh Bookings</button>
+        <button type="button" class="logout" id="logoutBtn">Log Out</button>
+        <p id="dashboardMessage" role="status"></p>
+      </div>
+
+      <div id="bookingsList"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://vmewglrmjhanzajmgnfz.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_A1dqGj2JH4R_JnvC5i2ZIA_OezMyl6_";
+    const ADMIN_USER_ID = "1243398d-55b9-4716-bf1b-0b28e3176c94";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const loginPanel = document.getElementById("loginPanel");
+    const dashboard = document.getElementById("dashboard");
+    const message = document.getElementById("message");
+    const dashboardMessage = document.getElementById("dashboardMessage");
+    const bookingsList = document.getElementById("bookingsList");
+
+    function showDashboard() {
+      loginPanel.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+    }
+
+    function showLogin() {
+      dashboard.classList.add("hidden");
+      loginPanel.classList.remove("hidden");
+    }
+
+    async function loadBookings() {
+      dashboardMessage.textContent = "Loading bookings...";
+      bookingsList.replaceChildren();
+
+      const { data, error } = await supabaseClient
+        .from("bookings")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        dashboardMessage.textContent = "Could not load bookings. Please try again.";
+        console.error(error);
+        return;
+      }
+
+      dashboardMessage.textContent = data.length
+        ? data.length + " booking(s) found."
+        : "No bookings yet.";
+
+      data.forEach(booking => {
+        const card = document.createElement("article");
+        card.className = "booking";
+
+        const details = [
+          ["Customer", booking.customer_name],
+          ["Phone", booking.phone_number],
+          ["Service", booking.service],
+          ["Date", booking.appointment_date],
+          ["Preferred time", booking.preferred_time || "Not specified"],
+          ["Description", booking.description || "None"],
+          ["Status", booking.status]
+        ];
+
+        details.forEach(([label, value]) => {
+          const p = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = label + ": ";
+          p.append(strong, document.createTextNode(value));
+          card.appendChild(p);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        if (booking.status !== "confirmed") {
+          const confirmBtn = document.createElement("button");
+          confirmBtn.textContent = "Confirm";
+          confirmBtn.addEventListener("click", () => {
+            updateBooking(booking.id, "confirmed");
+          });
+          actions.appendChild(confirmBtn);
+        }
+
+        if (booking.status !== "cancelled") {
+          const cancelBtn = document.createElement("button");
+          cancelBtn.textContent = "Cancel";
+          cancelBtn.className = "cancel";
+          cancelBtn.addEventListener("click", () => {
+            updateBooking(booking.id, "cancelled");
+          });
+          actions.appendChild(cancelBtn);
+        }
+
+        card.appendChild(actions);
+        bookingsList.appendChild(card);
+      });
+    }
+
+    async function updateBooking(id, status) {
+      if (!confirm("Change this booking to " + status + "?")) return;
+
+      const { error } = await supabaseClient
+        .from("bookings")
+        .update({ status: status })
+        .eq("id", id);
+
+      if (error) {
+        alert("Could not update booking. Please try again.");
+        console.error(error);
+        return;
+      }
+
+      await loadBookings();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      message.textContent = "Signing in...";
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+      });
+
+      if (error) {
+        message.textContent = "Login failed. Check your email and password.";
+        return;
+      }
+
+      if (data.user.id !== ADMIN_USER_ID) {
+        await supabaseClient.auth.signOut();
+        message.textContent = "Access denied. This account is not an administrator.";
+        return;
+      }
+
+      showDashboard();
+      await loadBookings();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadBookings);
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      showLogin();
+      message.textContent = "You have been logged out.";
+    });
+
+    async function checkExistingSession() {
+      const { data } = await supabaseClient.auth.getUser();
+
+      if (data.user && data.user.id === ADMIN_USER_ID) {
+        showDashboard();
+        await loadBookings();
+      } else {
+        if (data.user) {
+          await supabaseClient.auth.signOut();
+        }
+        showLogin();
+      }
+    }
+
+    checkExistingSession();
+  </script>
+</body>
+</html>
