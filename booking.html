@@ -315,6 +315,7 @@ dateInput.addEventListener("change", () => {
   }
 });
 
+
 document.getElementById("bookingForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -325,24 +326,39 @@ document.getElementById("bookingForm").addEventListener("submit", async event =>
     return;
   }
 
-  // Wait for the phone-number utilities to load
   await phoneSelector.promise;
 
-  // Validate the number using the selected country
   if (!phoneSelector.isValidNumber()) {
     alert("Please enter a valid phone number for the selected country.");
     return;
   }
 
-  // Get the complete international number
   const fullPhoneNumber = phoneSelector.getNumber();
 
-  alert(
-    "Your booking form is ready. Online booking submission will be connected to our database in the next stage."
+  const { data: bookingId, error } = await supabaseClient.rpc(
+    "submit_booking",
+    {
+      p_customer_name: document.getElementById("name").value.trim(),
+      p_phone_number: fullPhoneNumber,
+      p_service: document.getElementById("service").value,
+      p_appointment_date: dateInput.value,
+      p_preferred_time: document.getElementById("time").value || null,
+      p_description: document.getElementById("description").value.trim() || null
+    }
   );
 
-  console.log("Customer phone:", fullPhoneNumber);
+  if (error) {
+    console.error("Booking error:", error);
+    alert("Sorry, your booking could not be submitted. Please try again.");
+    return;
+  }
+
+  alert("Your booking has been submitted successfully! We will contact you to confirm your appointment.");
+
+  document.getElementById("bookingForm").reset();
+  phoneSelector.setCountry("ng");
 });
+
 </script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
  <script>
@@ -358,6 +374,16 @@ document.getElementById("bookingForm").addEventListener("submit", async event =>
   loadUtils: () =>
     import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js")
 });
-</script> 
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  const SUPABASE_URL = "https://vmewglrmjhanzajmgnfz.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_A1dqGj2JH4R_JnvC5i2ZIA_OezMyl6_";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+</script>
 </body>
 </html>
